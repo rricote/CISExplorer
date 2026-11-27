@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIS · Informe Estudio 3584 · Macroencuesta preelectoral · Generales 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="../assets/explorer.css">
+</head><body data-mode="informe">
+<div class="wrap" style="max-width:1180px">
+  <header class="top">
+    <a class="back" href="../index.html">← Todas las encuestas</a>
+    <div class="eyebrow">Informe detallado · Estudio 3584 · campo octubre 2026 · N = 45.074</div>
+    <div class="row" style="justify-content:space-between;gap:12px"><h1>Macroencuesta preelectoral · Generales 2026</h1>
+      <a class="btn-primary" href="explorador_3584.html">Explorador de la encuesta →</a></div>
+  </header>
+  <div class="stickybar" role="toolbar" aria-label="Controles del informe">
+    <span class="eyebrow">Controles</span>
+    <div class="row" id="fa-ctl" style="gap:6px"></div>
+    <div class="seg" id="wseg" role="group" aria-label="Ponderación">
+      <button data-w="rec" aria-pressed="true">Recuerdo de voto</button>
+      <button data-w="ceo">Ponderación CIS</button>
+      <button data-w="none">Sin ponderar</button>
+    </div>
+    
+    <span class="note">Recuerdo generales 2023 · n efectiva 17.860</span>
+  </div>
+  <main style="display:grid;gap:16px;min-width:0">
+    <section class="panel" style="display:grid;gap:6px">
+      <div><span class="eyebrow">Estimación MRP</span><h2>0 · Regresión multinivel y postestratificación</h2></div>
+      <p class="note" style="max-width:90ch">Un modelo bayesiano estima la probabilidad de votar a cada partido según sexo, edad, estudios, recuerdo de voto de 2023, provincia y comunidad (con efectos aleatorios que permiten estimar provincias con poca muestra). Después se aplica a la población de cada provincia, cuadrada con el resultado real de 2023 incluida la abstención, y se reparten escaños con D'Hondt. Se excluye a los indecisos: se supone que votarán como los decididos de su mismo perfil y recuerdo.</p>
+      <details><summary>Detalles del modelo</summary><ul class="note">
+        <li>Logit multinomial con 18 categorías (15 partidos, otros, blanco y abstención); partidos regionales solo en su comunidad. 40.747 entrevistas en 9.284 celdas.</li>
+        <li>Efectos aleatorios por provincia, comunidad y recuerdo × comunidad; covariables provinciales: voto de 2023 y, para Podemos y SALF, europeas de 2024.</li>
+        <li>NUTS (numpyro), 2 cadenas × 500 muestras: R-hat ≤ 1,01 en el 99% de los parámetros, 3 divergencias.</li>
+        <li>Marco: 20.928 celdas provincia × sexo × edad × estudios × recuerdo (36,4 millones de electores); estructura demográfica a partir de PESOPROV del CIS y raking del recuerdo a los resultados oficiales de residentes.</li>
+        <li>Reparto de escaños de 2026: Madrid 38, Cádiz 8. Los intervalos solo recogen la incertidumbre del modelo; el error real de una encuesta es de ±2-3 puntos para los partidos grandes.</li>
+      </ul></details>
+    </section>
+    <article class="panel" style="display:grid;gap:14px"><div id="rep-mrp" style="display:grid;gap:14px"></div></article>
+
+    <article class="panel" style="display:grid;gap:12px">
+      <h2>1 · Autoubicación ideológica y voto</h2>
+      <div class="row" id="rep-ideo-ctl"></div>
+      <div id="rep-ideo" style="display:grid;gap:10px"></div>
+    </article>
+    <section class="panel" style="display:grid;gap:6px">
+      <div><span class="eyebrow">Matriz de transferencias</span><h2>¿Adónde van y de dónde vienen los votos?</h2></div>
+      <p class="note">Cruce entre el recuerdo de voto en las generales de 2023 y la intención directa de voto actual.</p>
+    </section>
+    <article class="panel" style="display:grid;gap:12px"><h2>1.1 · Matriz de transferencias</h2><div class="row" id="rep-trm-ctl"></div><div id="rep-trm" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>1.2 · Transferencia de votos</h2><div class="row" id="rep-trb-ctl"></div><div id="rep-trb" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>1.3 · Sankey de transferencias</h2><div class="row" id="rep-trs-ctl"></div><div id="rep-trs" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>1.4 · Matriz de transferencias netas</h2><div class="row" id="rep-trn-ctl"></div><div id="rep-trn" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>1.5 · Transferencia de votos netas</h2><div class="row" id="rep-trnb-ctl"></div><div id="rep-trnb" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>1.6 · Sankey de transferencias netas</h2><div class="row" id="rep-trsn-ctl"></div><div id="rep-trsn" style="display:grid;gap:10px"></div></article>
+    
+    <section class="panel" style="display:grid;gap:6px">
+      <div><span class="eyebrow">Líderes y solidez del voto</span><h2>Duros, blandos, posibles, difíciles e imposibles</h2></div>
+      <p class="note">Basado en el capítulo 8 de <i>El arte de ganar</i> (Durán Barba y Nieto): la valoración de los líderes, la ambivalencia frente a rivales y la cercanía de cada elector al perfil del candidato.</p>
+      <details><summary>Cómo se clasifica a cada elector</summary>
+        <p class="note">Para cada candidato se calcula un <b>índice de cercanía</b> de 0 a 100 que combina: su valoración (45%), la diferencia con el líder rival mejor valorado (20%), la cercanía del elector al <i>elector ideal</i> del candidato (20%) y, cuando la encuesta lo pregunta, la simpatía hacia los votantes de su partido (15%, no disponible en el CIS). El elector ideal es el perfil medio (ideología, edad, estudios, religiosidad y clase subjetiva) ponderado por (valoración − 5)², es decir, pesa más quien mejor valora al líder; cada atributo pesa según su correlación con esa valoración.</p>
+        <ul class="note">
+          <li><b>Base:</b> por defecto, los votantes potenciales (se excluye a quien declara que no votará). Los indecisos cuentan como votantes del partido por el que sienten más simpatía.</li>
+          <li><b>Duros:</b> votarían al partido, valoran al líder con 7 o más, ningún rival les gusta más (el empate cuenta) y su índice es ≥ 50.</li>
+          <li><b>Blandos:</b> votarían al partido pero no cumplen alguna de esas condiciones: un rival les gusta más, valoración tibia o no conocen al líder.</li>
+          <li><b>Posibles:</b> no lo votan pero lo valoran con 6 o más (o con 5 y un índice ≥ 55), o no lo conocen y su perfil se parece al del elector ideal (≥ 0,6).</li>
+          <li><b>Imposibles:</b> no lo votan y lo valoran con 2 o menos, o con 3-4 y un índice &lt; 35.</li>
+          <li><b>Difíciles:</b> el resto de quienes no lo votan.</li>
+        </ul>
+        <p class="note">Es una propuesta de operacionalización: el libro no detalla el cálculo. Los umbrales se pueden ajustar.</p>
+      </details>
+    </section>
+    <article class="panel" style="display:grid;gap:12px"><h2>2 · Valoración de líderes por electorado</h2><div id="rep-lead" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>3 · Ambivalencia entre líderes</h2><div class="row" id="rep-ambi-ctl"></div><div id="rep-ambi" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>4 · Mapa de votantes según su cercanía al candidato</h2><div class="row" id="rep-sol-ctl"></div><div id="rep-sol" style="display:grid;gap:10px"></div></article>
+    <article class="panel" style="display:grid;gap:12px"><h2>5 · Solidez del voto y modelos integrados</h2><div id="rep-rings" style="display:grid;gap:12px"></div></article>
+    <section class="panel" style="display:grid;gap:10px">
+      <div><span class="eyebrow">Estrategia</span><h2>6 · Trabajar con los posibles</h2></div>
+      <div class="note" style="max-width:85ch;display:grid;gap:8px">
+        <p style="margin:0"><b>Quiénes son.</b> En <i>El arte de ganar</i>, los votantes posibles son quienes hoy no votan al candidato pero lo ven bien, o no lo conocen y no tienen nada en su contra. Suelen ser votantes blandos de otro partido o indecisos, y en algunas preguntas muestran actitudes que hacen pensar que podrían apoyarle. Junto con los blandos, son el grupo que más se mueve durante una campaña, en cualquier dirección.</p>
+        <p style="margin:0"><b>Por qué importan.</b> Los duros ya han decidido y los difíciles e imposibles casi nunca cambian. El crecimiento de un candidato sale de sus posibles; su caída, de sus blandos. Por eso esta sección deja fuera a difíciles e imposibles y se centra en el territorio que el candidato puede disputar.</p>
+        <p style="margin:0"><b>Cómo leerla.</b> (1) El mapa muestra a duros, blandos y posibles ordenados por cercanía al candidato. (2) Los consejos resumen lo que dicen los datos. (3) «De dónde vienen» indica a qué partido votan hoy los posibles y si ya valoran al candidato tanto como a su propio líder; de ahí sale a quién conviene atacar y a quién no. (4) El perfil comparado enseña en qué se parecen y en qué se diferencian posibles y duros. (5) «Qué acerca y qué aleja» recorre todas las preguntas de la encuesta en busca de las actitudes, temas y valoraciones que distinguen a los posibles más cercanos de los más lejanos.</p>
+        <p style="margin:0"><b>Cautelas.</b> Las palancas son asociaciones, no causas: que los posibles cercanos valoren mejor al Gobierno no garantiza que hablar de gestión los atraiga. Con grupos de menos de 50 entrevistas las diferencias son poco fiables. Lo prudente es buscar resultados que se repitan en varias olas.</p>
+      </div>
+      <div class="row" id="rep-pos-ctl"></div>
+      <div id="rep-pos" style="display:grid;gap:12px"></div>
+    </section>
+  </main>
+</div>
+<script src="../data/cis_3584.js"></script><script src="../data/mrp_3584.js"></script><script src="../assets/grupos.js"></script>
+<script src="../assets/mrp.js"></script>
+<script src="../assets/explorer.js"></script>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIS · Estudio 3584 · Macroencuesta preelectoral · Generales 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="../assets/explorer.css">
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">← Todas las encuestas</a>
+    <div class="eyebrow">Centro de Investigaciones Sociológicas · Estudio 3584</div>
+    <div class="row" style="justify-content:space-between;gap:12px"><h1>Macroencuesta preelectoral · Generales 2026</h1>
+      <a class="btn-primary" href="informe_3584.html">← Volver al informe</a></div>
+    <div class="chips">
+      <span class="chip">Campo: <b>octubre 2026</b></span>
+      <span class="chip">N = <b>45.074</b></span>
+      <span class="chip">Variables: <b>83</b></span>
+      <span class="chip">Recuerdo de referencia: <b>Generales 2023</b></span>
+      <span class="chip warn">n efectiva ponderada: <b>17.860</b> (40%)</span>
+      <span class="chip">Pesos: <b>0.10–8.00</b></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel side" aria-label="Variables">
+      <div class="row" style="justify-content:space-between"><h2>Variables</h2><span class="muted" id="vcount"></span></div>
+      <input id="q" type="search" placeholder="Buscar por código o texto (p. ej. LIDERES, PROB, ideol)" aria-label="Buscar variable">
+      <div class="typefilter" id="tf"></div>
+      <p class="note" style="margin:0">F = filas · C = columnas · ▽ = filtro. Clic en el texto = filas.</p>
+      <div class="vlist" id="vlist"></div>
+    </aside>
+
+    <main style="display:grid;gap:16px;min-width:0">
+      <section class="panel" id="analysis" style="display:grid;gap:14px">
+        <div class="row" style="justify-content:space-between">
+          <div class="row" id="fa-ctl" style="gap:6px"></div>
+    <div class="seg" id="wseg" role="group" aria-label="Ponderación">
+            <button data-w="rec" aria-pressed="true">Recuerdo de voto</button>
+            <button data-w="ceo">Ponderación CIS</button>
+            <button data-w="none">Sin ponderar</button>
+          </div>
+          <div class="presets" id="presets"></div>
+        </div>
+        <div class="controls">
+          <div class="ctl"><label for="selRow">Filas (variable a analizar)</label><select id="selRow"></select></div>
+          <div class="ctl"><label for="selCol">Columnas (cruce)</label><select id="selCol"></select></div>
+          <div class="ctl"><label for="selF">Filtro (submuestra)</label><select id="selF"></select></div>
+          <div class="ctl"><label for="selChart">Gráfico</label><select id="selChart">
+            <option value="auto">Automático</option><option value="bars">Barras horizontales</option><option value="stacked">Barras apiladas 100%</option>
+            <option value="heat">Mapa de calor</option><option value="lines">Líneas</option><option value="means">Medias (escalas 0-10 / numéricas)</option></select></div>
+          <div class="ctl"><label for="selBase">Porcentajes</label><select id="selBase"><option value="col">Por columna</option><option value="row">Por fila</option><option value="total">Sobre el total</option></select></div>
+        </div>
+        <div class="fcats" id="fcats" hidden></div>
+        <div class="row">
+          <label><input type="checkbox" id="chkNs"> Excluir NS/NC</label>
+          <label><input type="checkbox" id="chkMoe"> Mostrar margen de error (±, 95%)</label>
+          <button id="swap">Intercambiar filas y columnas</button>
+          <button id="copy">Copiar tabla</button>
+        </div>
+        <div class="qtitle" id="qhead"></div>
+        <div class="chart" id="chart"></div>
+        <div class="legend" id="legend"></div>
+        <div id="extra"></div>
+        <div class="tablewrap" id="table"></div>
+        <p class="note" id="basenote"></p>
+      </section>
+
+      <section class="panel" style="display:grid;gap:12px">
+        <h2>Ponderación por recuerdo de voto</h2>
+        <p class="note">Círculo vacío: distribución en la muestra. Círculo lleno: objetivo tras ponderar (resultado de las generales de 2023 sobre el censo de residentes, con NS/NC y «no podía votar» fijos).</p>
+        <div class="grid2"><div class="chart" id="diagchart"></div><div class="tablewrap" id="diagtable"></div></div>
+        <details><summary>Cómo se calcula</summary>
+<p>Ponderación «Recuerdo de voto» (<b>raking</b>, ajuste iterativo de márgenes), partiendo del peso del CIS (PESO):</p>
+<ol>
+<li><b>Recuerdo de voto en las generales de julio de 2023</b> (variable RECUERDO: participación + voto), agrupado en las candidaturas con representación: PP (con UPN), PSOE, Vox, Sumar, ERC, Junts, EH Bildu, PNV, BNG y CC, más <i>Otros, blanco y nulo</i>, <i>Abstención</i>, <i>NS/NC</i> y <i>No podía votar</i> (no tenía edad o derecho a voto).</li>
+<li>Objetivo: resultado oficial sobre el censo de <b>residentes</b> (sin CERA). Quienes no recuerdan o no contestan y quienes no podían votar conservan su peso; el resto se reparte según el resultado real, abstención incluida.</li>
+<li>Se mantienen los márgenes del peso del CIS para sexo, edad (6 grupos), estudios y provincia.</li>
+<li>Pesos recortados al intervalo 0,1–8. La n efectiva (Kish) cae mucho porque en la muestra solo un 9% dice no haber votado en 2023, frente al 27% real.</li>
+</ol>
+<p>«Ponderación CIS» es el peso PESO del propio CIS (ajuste por estudios). La sección de estimación MRP no usa estos pesos: modeliza el voto y lo proyecta sobre la población (ver el informe).</p>
+<p class="note">Limitaciones: el recuerdo es una variable de opinión que se deforma con el tiempo (ocultación, ajuste a la preferencia actual); véase Alaminos y Alaminos-Fernández (2025), <i>REIS</i> 192. Compara siempre con los datos sin ponderar.</p>
+</details>
+      </section>
+
+      <section class="panel">
+        <details><summary>Catálogo completo de variables (83)</summary>
+          <p class="note">Variables clave detectadas: </p><div class="chips"><span class="chip">sexo: <b class="mono">SEXO</b></span><span class="chip">edad: <b class="mono">EDADEXACTA</b></span><span class="chip">provincia: <b class="mono">PROV</b></span><span class="chip">ccaa: <b class="mono">CCAA</b></span><span class="chip">habitat: <b class="mono">TAMUNI</b></span><span class="chip">rec_cens: <b class="mono">RECUERDO</b></span><span class="chip">int_parlament: <b class="mono">INTENCIONGR</b></span><span class="chip">simpatia: <b class="mono">SIMPATIAR</b></span><span class="chip">ideologia: <b class="mono">ESCIDEOL</b></span><span class="chip">rec_congres: <b class="mono">RECUVOTOGR</b></span></div>
+          <div class="tablewrap" id="catalog" style="margin-top:10px"></div></details>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="../data/cis_3584.js"></script><script src="../assets/grupos.js"></script>
+<script src="../assets/explorer.js"></script>
+</body></html>

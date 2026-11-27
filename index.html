@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Encuestas CIS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: listado cronológico por año, una fila por barómetro */
+:root { --bg:#f3f5f7; --panel:#fff; --ink:#16202b; --muted:#5b6876; --line:#d9dfe5; --soft:#e9edf1; --accent:#23408e;
+  --f-display:"Source Serif 4",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11161c; --panel:#182029; --ink:#e6ebf0; --muted:#9aa7b4; --line:#2b3642; --soft:#212b36; --accent:#8fa9f0; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#11161c; --panel:#182029; --ink:#e6ebf0; --muted:#9aa7b4; --line:#2b3642; --soft:#212b36; --accent:#8fa9f0; color-scheme:dark; }
+body { background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:14px; line-height:1.5; margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:28px 48px; }
+.wrap { max-width:980px; margin:0 auto; display:grid; gap:28px; }
+h1,h2 { font-family:var(--f-display); font-weight:600; margin:0; text-wrap:balance; }
+h1 { font-size:2.1rem; line-height:1.1; } h2 { font-size:1.2rem; }
+.mono { font-family:var(--f-mono); } .muted { color:var(--muted); }
+.eyebrow { display:block; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.lead { max-width:68ch; color:var(--muted); margin:6px 0 0; }
+.yr { display:grid; grid-template-columns:80px minmax(0,1fr); gap:16px; align-items:start; }
+@media (max-width:620px) { .yr { grid-template-columns:minmax(0,1fr); gap:8px; } }
+.cards { display:grid; gap:6px; }
+.card { display:grid; grid-template-columns:56px minmax(0,1fr) 130px 110px; gap:12px; align-items:center; text-decoration:none; color:inherit;
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-variant-numeric:tabular-nums; }
+.card:hover { border-color:var(--accent); } .card:focus-visible { outline:2px solid var(--accent); }
+.card .num { font-size:1.05rem; color:var(--accent); font-weight:500; }
+.card .t { display:grid; min-width:0; } .card .t .muted { font-size:.82rem; }
+.card .ref { font-size:.85rem; }
+@media (max-width:620px) { .card { grid-template-columns:48px minmax(0,1fr); } .card .ref { grid-column:2; } }
+.method { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+.method p, .method li { max-width:75ch; } .note { font-size:.85rem; color:var(--muted); }
+</style></head><body><div class="wrap">
+<header><span class="eyebrow">Centro de Investigaciones Sociológicas</span><h1>Encuestas CIS</h1>
+<p class="lead">Macroencuestas del CIS con informe detallado (estimación MRP, transferencias, ideología, líderes y solidez del voto) y explorador con todas sus variables. Ponderación por recuerdo de voto de las generales de 2023.</p></header>
+<section class="yr"><h2>2026</h2><div class="cards"><a class="card" href="encuestas/informe_3584.html">
+  <span class="num mono">3584</span>
+  <span class="t"><b>Macroencuesta preelectoral · Generales 2026</b><span class="muted">Campo octubre 2026 · N 45.074 · 83 variables</span></span>
+  <span class="ref"><span class="eyebrow">Recuerdo</span>Generales 2023</span>
+  <span class="ref"><span class="eyebrow">n efectiva</span>17.860 <span class="muted">(40%)</span></span>
+</a></div></section>
+</div></body></html>

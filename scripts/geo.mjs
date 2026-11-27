@@ -1,0 +1,15 @@
+import fs from 'fs';
+import * as topo from 'topojson-client';
+import * as d3 from 'd3-geo';
+const t = JSON.parse(fs.readFileSync('node_modules/es-atlas/es/provinces.json'));
+const fc = topo.feature(t, t.objects.provinces);
+const W = 620, H = 470;
+const can = f => [35, 38].includes(+f.id);
+const pen = { type: 'FeatureCollection', features: fc.features.filter(f => !can(f)) };
+const ic = { type: 'FeatureCollection', features: fc.features.filter(can) };
+const p1 = d3.geoConicConformal().rotate([3.5, 0]).parallels([37, 43]).fitExtent([[10, 5], [W - 10, H - 10]], pen);
+const p2 = d3.geoConicConformal().rotate([15.5, 0]).parallels([27, 29]).fitExtent([[425, H - 105], [612, H - 8]], ic);
+const g1 = d3.geoPath(p1).digits(1), g2 = d3.geoPath(p2).digits(1);
+const out = fc.features.map(f => ({ id: +f.id, name: f.properties.name, d: (can(f) ? g2 : g1)(f) }));
+fs.writeFileSync('provincias_svg.json', JSON.stringify({ w: W, h: H, box: 'M412,' + (H - 4) + 'V' + (H - 115) + 'H616', p: out }));
+console.log(out.length, out.slice(0, 3).map(o => [o.id, o.name, o.d.length]), fs.statSync('provincias_svg.json').size);
